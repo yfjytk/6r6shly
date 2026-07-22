@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>فاحص مواصفات الجهاز</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma,sans-serif;
+}
+
+body{
+background:#f4f7fb;
+color:#222;
+display:flex;
+flex-direction:column;
+min-height:100vh;
+}
+
+header{
+background:linear-gradient(135deg,#007BFF,#00C6FF);
+color:white;
+padding:25px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+
+header h1{
+font-size:30px;
+}
+
+main{
+flex:1;
+padding:30px;
+max-width:900px;
+margin:auto;
+width:100%;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+margin-bottom:20px;
+}
+
+select,button{
+width:100%;
+padding:15px;
+font-size:18px;
+margin-top:15px;
+border-radius:8px;
+border:none;
+}
+
+select{
+border:1px solid #ccc;
+}
+
+button{
+background:#007BFF;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#005fd4;
+}
+
+.info{
+margin-top:25px;
+line-height:2;
+font-size:18px;
+}
+
+.good{
+color:green;
+font-weight:bold;
+}
+
+.medium{
+color:orange;
+font-weight:bold;
+}
+
+.bad{
+color:red;
+font-weight:bold;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:18px;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<h1>فاحص مواصفات الجهاز</h1>
+
+<p>اعرف هل جهازك مناسب لاستخدامك</p>
+
+</header>
+
+<main>
+
+<div class="card">
+
+<h2>اختر نوع الاستخدام</h2>
+
+<select id="userType">
+
+<option value="student">طالب</option>
+
+<option value="office">أعمال مكتبية</option>
+
+<option value="programmer">مبرمج</option>
+
+<option value="designer">مصمم</option>
+
+<option value="gamer">ألعاب</option>
+
+</select>
+
+<button onclick="checkDevice()">
+
+فحص الجهاز
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>مواصفات الجهاز</h2>
+
+<div class="info" id="result">
+
+اضغط على زر الفحص.
+
+</div>
+
+</div>
+
+</main>
+
+<footer>
+
+جميع الحقوق محفوظة © 2026
+
+</footer>
+
+<script>
+
+function checkDevice(){
+
+const cores=navigator.hardwareConcurrency || "غير معروف";
+
+const memory=navigator.deviceMemory || "غير معروف";
+
+const platform=navigator.platform;
+
+const language=navigator.language;
+
+const screenWidth=screen.width;
+
+const screenHeight=screen.height;
+
+const online=navigator.onLine?"متصل":"غير متصل";
+
+const user=document.getElementById("userType").value;
+
+let evaluation="";
+let cls="";
+
+if(user=="student"){
+
+evaluation="أي جهاز حديث مناسب للدراسة.";
+
+cls="good";
+
+}
+
+if(user=="office"){
+
+evaluation=(memory>=4 && cores>=2)?
+"الجهاز مناسب للأعمال المكتبية."
+:
+"يفضل جهاز أقوى.";
+
+cls=(memory>=4)?"good":"medium";
+
+}
+
+if(user=="programmer"){
+
+evaluation=(memory>=8 && cores>=4)?
+"الجهاز ممتاز للبرمجة."
+:
+"يفضل 8GB RAM و4 أنوية أو أكثر.";
+
+cls=(memory>=8)?"good":"medium";
+
+}
+
+if(user=="designer"){
+
+evaluation=(memory>=16)?
+"مناسب للتصميم."
+:
+"يفضل 16GB RAM.";
+
+cls=(memory>=16)?"good":"bad";
+
+}
+
+if(user=="gamer"){
+
+evaluation=(memory>=16 && cores>=8)?
+"قد يكون مناسباً للألعاب الحديثة."
+:
+"ستحتاج جهازاً أقوى للألعاب.";
+
+cls=(memory>=16)?"medium":"bad";
+
+}
+
+document.getElementById("result").innerHTML=`
+
+<b>المنصة:</b> ${platform}<br>
+
+<b>اللغة:</b> ${language}<br>
+
+<b>عدد الأنوية:</b> ${cores}<br>
+
+<b>الذاكرة التقريبية:</b> ${memory} GB<br>
+
+<b>دقة الشاشة:</b> ${screenWidth} × ${screenHeight}<br>
+
+<b>الاتصال:</b> ${online}<br><br>
+
+<div class="${cls}">
+${evaluation}
+</div>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
+تطويرات احترافية يمكن إضافتها لاحقًا
+قراءة معلومات GPU باستخدام WebGL.
+اختبار سرعة المعالج عبر Benchmark داخل المتصفح.
+قياس سرعة الإنترنت.
+اختبار أداء الذاكرة.
+عرض نسبة البطارية وحالتها (إذا كان المتصفح يدعم ذلك).
+مقارنة الجهاز مع متطلبات أشهر الألعاب والبرامج مثل Photoshop وVisual Studio وPremiere وGTA V.
+تصدير تقرير PDF أو طباعته.
+دعم الوضع الليلي (Dark Mode) مع رسوم بيانية تفاعلية.
